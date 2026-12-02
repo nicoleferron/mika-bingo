@@ -108,10 +108,10 @@
 <body>
   <div class="wrap">
     <h1>Mika's Main Character BINGO</h1>
-    <p class="sub">Your main-character era starts now 🌿✨<br>Permission slip to be <b>that girl</b> — bold, outdoorsy, all you. Tap to stamp a square done. 💅</p>
+    <p class="sub">A little list of good things, just for you 🌿🤍<br>Soft days, <b>little joys</b>, and moments that feel like you — tap to stamp one done. 🎀</p>
 
     <div class="bar">
-      <div class="barTop"><span class="lbl">YOUR ERA</span><span class="cnt" id="cnt">0 / 24 done</span></div>
+      <div class="barTop"><span class="lbl">FILLING YOUR CUP</span><span class="cnt" id="cnt">0 / 24 done</span></div>
       <div class="track"><div class="fill" id="fill"></div></div>
     </div>
 
@@ -145,7 +145,7 @@
     ["🛋️","Redecorate a corner of your space"],
     ["✈️","Book a little weekend getaway"],
     ["💛","Quality time with your family"],
-    ["FREE","You're THAT girl"],
+    ["FREE","Just for You"],
     ["🌄","Sunrise hike to a big, beautiful view"],
     ["📺","Watch a movie/show your elder-millennial bff picks"],
     ["🍝","Host a dinner party in your pretty space"],
@@ -186,7 +186,7 @@
     const d=document.createElement("div");
     if(i===FREE){
       d.className="sq free";
-      d.innerHTML=`<span class="emo">✨</span><span class="ftxt">You're<br>THAT girl</span>`;
+      d.innerHTML=`<span class="emo">🤍</span><span class="ftxt">Just<br>for You</span>`;
     }else{
       d.className="sq "+COLORS[i%6]+(state.done[i]?" done":"");
       d.innerHTML=`<span class="emo">${t[0]}</span><span class="txt">${t[1]}</span><span class="mark">${state.done[i]||state.stamp}</span>`;
