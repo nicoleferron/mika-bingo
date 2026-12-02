@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mika's BINGO — QR</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    font-family:-apple-system,system-ui,'Segoe UI',sans-serif;color:#4a2e39;
+    background:linear-gradient(165deg,#fff6f2 0%,#fdeef0 40%,#e6f1e0 100%);padding:24px}
+  .card{background:#fff;border:2px solid #ffe1ea;border-radius:26px;padding:26px 24px;text-align:center;
+    box-shadow:0 20px 50px rgba(246,105,143,.2);max-width:360px}
+  h1{color:#f6698f;font-size:22px;margin:0 0 4px}
+  p{color:#9a7b86;font-size:13px;margin:4px 0 16px}
+  #qr img{display:block;margin:0 auto;border-radius:12px;width:260px;height:260px;image-rendering:pixelated}
+  .hint{font-size:12px;color:#9a7b86;margin-top:16px;line-height:1.5}
+  .link{word-break:break-all;font-size:11px;color:#f6698f;margin-top:10px}
+  .fallback{display:none;font-size:13px;color:#b0315a;margin-top:14px}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Mika's Main Character BINGO ✨</h1>
+    <p>Scan or screenshot this 🎀</p>
+    <div id="qr"></div>
+    <div class="fallback" id="fb">Couldn't load the QR generator on this connection.<br>Try again on cellular, or just text the link below. 💖</div>
+    <div class="hint">📸 <b>Screenshot this whole card</b> and text it to Mika.<br>She can scan it with her Camera — or just tap the link:</div>
+    <div class="link">https://nicoleferron.github.io/mika-bingo/</div>
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+  try{
+    var qr = qrcode(0,'M');
+    qr.addData('https://nicoleferron.github.io/mika-bingo/');
+    qr.make();
+    document.getElementById('qr').innerHTML = qr.createImgTag(10,0);
+    var img=document.querySelector('#qr img'); if(img){img.style.width='260px';img.style.height='260px';}
+  }catch(e){
+    document.getElementById('fb').style.display='block';
+  }
+</script>
+</body>
+</html>
